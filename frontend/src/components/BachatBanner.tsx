@@ -1,4 +1,4 @@
-import { ArrowRightLeft, TriangleAlert } from 'lucide-react';
+import { ArrowRightLeft, TriangleAlert } from '../icons';
 import { translations, type Language } from '../i18n/translations';
 import type { BachatAdvisor, MealDay, RecalculateRequest } from '../types/api';
 import { formatPkr } from '../utils/formatters';
@@ -42,7 +42,7 @@ export function BachatBanner({ advisor, schedule, language, isRecalculating, onA
           <TriangleAlert aria-hidden="true" className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h2 id="bachat-title" className="font-bold">{t.bachatAdvisor}</h2>
+          <h2 id="bachat-title" className="font-semibold">{t.bachatAdvisor}</h2>
           <p className="mt-1 text-sm leading-relaxed">{language === 'en' ? advisor.tip_en : advisor.tip_ur}</p>
         </div>
       </div>

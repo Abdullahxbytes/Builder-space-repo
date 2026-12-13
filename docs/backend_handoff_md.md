@@ -1,51 +1,68 @@
-# BACKEND HANDOFF & AGENT STEERING — RationSmart
+# Backend Handoff: Current Contract and Behavior
 
-> **Owner:** Abdullah (Backend, Math Engine & Groq AI Lead)
->
-> **Scope Boundary:** You and your coding agent exclusively own `backend/**`. Do **not** modify `frontend/**`. Strictly adhere to `docs/API_CONTRACT.md`, `docs/SCORING.md`, and `docs/AI_SPEC.md`.
+**Reviewed:** 2026-12-13. The executable contract is defined by `backend/app/schemas.py` and documented in [API_CONTRACT.md](../backend/API_CONTRACT.md). This file describes current code, not a proposed architecture.
 
-## 1. Execution & Startup Strategy
+## Service
 
-* **Zero-Database In-Memory Architecture:** Load `backend/data/*.json` (`recipes.json`, `skus.json`, `stores_islamabad.json`, `islamabad_zones.json`) once at FastAPI startup (`lifespan` context manager in `app/main.py`). Validate cross-references on boot so any missing `sku_id` or `recipe_id` raises an immediate startup error rather than crashing mid-demo.
-* **CORS Configuration:** Enable `CORSMiddleware` allowing `http://localhost:5173` (Vite dev server) plus any origin configured in `ALLOWED_ORIGINS` so Ahmed's deployed Vercel/Netlify frontend connects cleanly.
-* **Swagger Verification:** Keep FastAPI's built-in `/docs` endpoint enabled so you and Ahmed can test `POST /api/v1/plan` and `POST /api/v1/recalculate` interactively before wiring the UI.
+- FastAPI entry point: `backend/app/main.py`; local app import: `app.main:app` from `backend/`.
+- JSON catalogs load into memory and are validated during startup by `data_loader.py`.
+- No database or user authentication is used.
+- CORS defaults to local Vite origins and accepts comma-separated `ALLOWED_ORIGINS`.
 
-## 2. Pydantic Contract Rules (`backend/app/schemas.py`)
+## Routes
 
-* Mirror every request/response field name, type, and validation bound in `docs/API_CONTRACT.md` verbatim (`budget_pkr >= 500`, `days: 1..14`, `headcount: 1..15`, `meals_per_day: Literal[2, 3]`).
-* Always populate both `name_en` and `name_ur` (plus `summary_en`/`summary_ur` and `tip_en`/`tip_ur`) so Ahmed's client-side language toggle never hits `null` strings.
+All routes are prefixed with `/api/v1`:
 
-## 3. Curated Data Integrity (`backend/data/*.json`)
+| Method | Path | Behavior |
+| --- | --- | --- |
+| GET | `/health` | Returns `{ "status": "ok" }`. |
+| GET | `/meta` | Returns dishes, pantry staples, zones, meal slots, and nine dietary options. |
+| GET | `/locations/search?query=...` | Geoapify geocoding using its ICT place filter and Islamabad/Pakistan metadata; returns `{ locations: [{ label, lat, lng }] }`. Query length is 3-120 characters. Missing key/provider error yields an empty list. |
+| POST | `/plan` | Resolves location, filters recipes, optionally asks Groq to curate meals, prices five retailer catalogs, calculates an optional nearby mix, and evaluates Bachat advice when over budget. |
+| POST | `/recalculate` | Validates a supplied schedule and exclusions, reruns deterministic pricing and nearby mix, and returns the same response shape without calling meal-curation AI. |
 
-1. **`recipes.json` (15 Pakistani Dishes):**
-   * Must contain all 15 `recipe_id`s listed in `docs/SCORING.md` (`daal_channa`, `daal_masoor`, `daal_mash`, `aloo_mutter`, `aloo_palak`, `kadhi_pakora`, `white_chanay`, `anda_chana`, `aloo_anday`, `chicken_pulao`, `aloo_chicken`, `chicken_karahi`, `chicken_qorma`, `chicken_handi`, `chicken_nihari`).
-   * Every ingredient quantity must represent **1 standard adult serving** in grams (`g`), milliliters (`ml`), or count (`pcs`), plus standard accompaniment (`120g atta_wheat` for roti dishes or `100g basmati_rice` for rice dishes).
-2. **`stores_islamabad.json` (5 Islamabad Online Stores):**
-   * Must include `imtiaz`, `metro`, `alfatah`, `kravemart`, and `pandamart`.
-   * **Completeness Invariant:** Every single store MUST define at least one retail pack (`pack_size`, `price_pkr`, `label`) for **every** `sku_id` present in `skus.json`. Never allow a store to raise `KeyError` on any dish combination.
-   * Each store must define `zone_fees` for all 6 Islamabad `zone_id`s (`F_SECTORS`, `G_SECTORS`, `I_SECTORS`, `E_SECTORS`, `BLUE_AREA`, `DHA_BAHRIA`) and a `free_delivery_threshold_pkr`.
+See [API_CONTRACT.md](../backend/API_CONTRACT.md) for exact request constraints and response types.
 
-## 4. Core Engines & Guardrails
+## Catalog and pricing behavior
 
-### A. Deterministic Pricing & 15% Pack-Sizing Engine (`pricing_engine.py`)
-* **Zero LLM Math:** All ingredient aggregation, pantry subtraction, pack selection, delivery fee addition, and store sorting must execute in pure Python in `< 5ms`.
-* **Breakfast Rule (`meals_per_day == 3`):** Automatically add per-person daily breakfast staples (`1 egg`, `90g atta_wheat`, `4g tea_leaves`, `80ml milk_pack`, `10g sugar`, `10ml cooking_oil`) on top of the scheduled dishes.
-* **15% Stretch Tolerance (`TOLERANCE = 1.15`):**
-  * Use the exact `select_optimal_packs()` algorithm in `docs/SCORING.md` so `300 ml` $\rightarrow$ `500 ml`, `550 ml` or `570 ml` $\rightarrow$ `500 ml` (`tolerance_applied: true`), and `650 ml` or `700 ml` $\rightarrow$ `1000 ml`.
-* **Ascending Store Sort:** Sort `stores_ranked` strictly by `(total_cost_pkr, estimated_delivery_mins)` ascending and assign `rank = 1..5`.
+The required catalog contains 15 lunch/dinner recipes, 33 SKUs, five purchaseable retailer price tables, and six broad delivery zones. Three-meal plans add per-person daily breakfast ingredients: one egg, 90 g wheat flour, 4 g tea leaves, 80 ml milk, 10 g sugar, and 10 ml cooking oil, before applicable dietary adjustments.
 
-### B. Groq API Integration & Zero-Failure Fallback (`groq_service.py` & `fallback_service.py`)
-* **Model & JSON Mode:** Use `llama-3.3-70b-versatile` with `response_format={"type": "json_object"}`, `temperature=0.25`, and a `6.0s` timeout. Retry once on `llama-3.1-8b-instant` if rate-limited (`HTTP 429`).
-* **Post-LLM Validation & Repair:**
-  * Strip any hallucinated `sku_id`s from `parsed_excluded_sku_ids`.
-  * Validate that `schedule` covers every `day` (`1..days`) and every required `slot` with valid `recipe_id`s from `recipes.json`. If any slot is missing or invalid, repair it deterministically from `fallback_service.py`.
-* **Conditional Bachat Advisor (Call #2):**
-  * Invoke **only** when `stores_ranked[0].total_cost_pkr > budget_pkr`.
-  * After Groq suggests a `(day, slot, remove_recipe_id, add_recipe_id)` swap, run `pricing_engine.py` on the swapped schedule (`< 2ms`) to compute the **exact** `estimated_savings_pkr` at the `#1` store.
-* **Offline/Timeout Guarantee:** If `GROQ_API_KEY` is unset or Groq fails, seamlessly execute `fallback_service.py` (tier-balanced dish rotation + Roman Urdu keyword pantry matcher) and return `200 OK` with `ai_used: false`.
+`pricing_engine.py` aggregates recipe quantities across days and people, applies exclusions and restriction adjustments, selects combinations of store packs using deterministic Python math, calculates zone delivery fees and free-delivery thresholds, and sorts the five purchaseable store estimates by `(total_cost_pkr, estimated_delivery_mins)`. The pack tolerance is 15% on the lower capacity. Groq never calculates quantities, prices, delivery, ranks, or savings.
 
-### C. Fast Recalculation Endpoint (`POST /api/v1/recalculate`)
-* Bypass Groq Call #1 completely. Take the provided `schedule` and `excluded_sku_ids`, run `pricing_engine.py` directly (`< 20ms`), and re-evaluate `bachat_advisor` only if the updated `#1` store still exceeds `budget_pkr`.
+`usc_local_market` is a reference-only catalog synthesized by the data loader. It is marked non-purchaseable and excluded from `stores_ranked`. Its USC/PBS/fallback estimates are not prices quoted by a named nearby shop.
 
-## 5. Verification Before Integration
-* Run `pytest backend/tests/test_pricing_engine.py` before connecting with Ahmed to confirm all 15% pack-sizing boundary cases, free-delivery thresholds, and fallback paths pass cleanly.
+## Dietary handling
+
+The canonical condition IDs are `high_bp`, `low_bp`, `diabetic_friendly`, `no_eggs`, `no_dairy`, `gluten_free`, `low_uric_acid`, `vegetarian`, and `low_spice_gerd`. They are applied in `dietary.py` and `pricing_engine.py` before and after Groq curation. High BP takes precedence over low BP if both are supplied.
+
+Key deterministic adjustments include: high BP reduces salt by 50% and oil by 25%; low BP adds 100 g yogurt per person/day unless dairy is excluded; diabetic-friendly removes breakfast sugar; no-eggs removes eggs; no-dairy removes milk and yogurt; gluten-free replaces wheat flour with rice at 120:100 by weight; and low-spice halves red chili and garam masala. Recipe filters are also applied. These rules are product constraints, not clinical guarantees.
+
+`/plan` merges explicit conditions with supported English/Roman Urdu phrases in `preferences_text`. Pantry checkboxes and deterministic text parsing are combined with valid model-parsed SKU IDs. Unknown user-supplied exclusion IDs return HTTP 422. `/recalculate` requires `dietary_conditions` and a valid complete sequential schedule so restrictions cannot silently be dropped.
+
+## Groq and fallback
+
+`config.py` loads the backend `.env` and process environment. Set `GROQ_API_KEY` to enable Groq. Defaults are `openai/gpt-oss-120b` and `openai/gpt-oss-20b`, with a six-second timeout and JSON-object response mode. The second model is attempted after HTTP 429 from the first. Missing credentials, request errors, or invalid model JSON use deterministic selection and schedule repair. The over-budget Bachat request is conditional; Python validates any proposed swap and recomputes savings. `ai_used` can be false while the API still returns HTTP 200.
+
+Gemini is not called by the current backend.
+
+## Nearby location search and shop mix
+
+`location.py` uses Geoapify for place discovery and geocoding. Geocoding requests use Geoapify's ICT place filter and retain results whose provider metadata identifies Islamabad, Pakistan; suggestions are not separately point-in-polygon checked. Nearby discovery uses two Geoapify Places category requests (up to 25 features each), straight-line Haversine distance, a 3 km radius, and a process-local cache keyed by `(round(lat, 2), round(lng, 2))`. The cache has no time-based expiry. Manual zones use their configured center for nearby discovery.
+
+The classifier accepts two channels: `local_karyana` (recognized general-store, grocery/cash-and-carry names, or convenience POIs) and `supermarket` (recognized supermarket names or supermarket POIs). Names/categories associated with juice, restaurants, cafes, bakeries, and other non-retail food are filtered. USC outlets are not recommended as shops. The closest eligible POI in returned provider results is retained; the provider cap means the service cannot guarantee it received every nearer shop. POI data is not independently verified.
+
+`local_mix.py` selects packs per required non-excluded SKU and assigns the lower line estimate; exact ties go to the closer place. Local-shop items use available USC/PBS reference packs. Supermarket items use the matched retailer catalog or Imtiaz table fallback. A mix can contain up to two stops, has no delivery-fee calculation, and is not an orderable cart. Its savings compare a no-delivery subtotal with the cheapest online retailer estimate, which may include delivery. Missing prices produce `is_complete: false` and null total/savings. No eligible nearby places or no Geoapify key may result in `best_value_mix: null`.
+
+`islamabad_outlets.json` is loaded and validated but is not the live POI source. There is no static nearby-shop fallback.
+
+## USC/PBS reference sync
+
+`gov_scraper.py` parses the USC product listing and PBS weekly SPI workbook. It normalizes units, applies sanity bounds against accepted rates, and writes a temporary file followed by atomic replacement. A failed source retains its previous rows. Run `python -m app.gov_scraper --sync` from `backend/`. `ENABLE_WEEKLY_CRON=true` enables the Saturday 23:00 Asia/Karachi scheduler if APScheduler is installed. These are references, not live local prices.
+
+## Operations and limits
+
+- Retailer prices, delivery times, and zone fees are estimates; there are no retailer inventory or checkout integrations.
+- Geoapify availability and coverage determine address suggestions and nearby shop results.
+- Dietary filters are not medical advice and cannot verify product cross-contact.
+- Vercel adapter/configuration exists at repository root; deployment is not claimed as verified.
+- Backend tests are in `backend/tests/`. Run from the repository root with `python -m pytest backend/tests`; test presence is not a claim they passed in this documentation review.

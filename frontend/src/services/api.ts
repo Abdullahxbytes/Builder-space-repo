@@ -1,7 +1,7 @@
-import type { MetaResponse, PlanRequest, PlanResponse, RecalculateRequest } from '../types/api';
-import { calculateMockPlan, createMockSchedule, MOCK_META_RESPONSE } from '../mocks/planResponse';
+import type { LocationSuggestion, MetaResponse, PlanRequest, PlanResponse, RecalculateRequest } from '../types/api';
+import { generateMockPlan, MOCK_META_RESPONSE, recalculateMockPlan } from '../mocks/planResponse';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
 const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API !== 'false';
 
 const requestTimeouts = { '/plan': 10_000, '/recalculate': 5_000, '/meta': 5_000 };
@@ -96,19 +96,38 @@ export async function fetchMeta(): Promise<MetaResponse> {
   return requestJson<MetaResponse>('/meta');
 }
 
+export async function searchLocations(query: string, signal?: AbortSignal): Promise<LocationSuggestion[]> {
+  const url = API_BASE_URL.replace(/\/+$/, '') + '/locations/search?query=' + encodeURIComponent(query);
+  const controller = new AbortController();
+  const abortFromCaller = () => controller.abort();
+  if (signal?.aborted) controller.abort();
+  else signal?.addEventListener('abort', abortFromCaller, { once: true });
+  const timeout = window.setTimeout(() => controller.abort(), 6_000);
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) {
+      throw new ApiError(response.status >= 500 ? 'server' : 'http', 'Location search returned HTTP ' + response.status + '.', response.status);
+    }
+    const payload: unknown = await response.json();
+    if (typeof payload !== 'object' || payload === null || !('locations' in payload) || !Array.isArray(payload.locations)) {
+      throw new ApiError('invalid_response', 'Location search returned invalid data.');
+    }
+    return payload.locations.filter((location): location is LocationSuggestion =>
+      typeof location === 'object' && location !== null
+      && 'label' in location && typeof location.label === 'string'
+      && 'lat' in location && typeof location.lat === 'number'
+      && 'lng' in location && typeof location.lng === 'number',
+    );
+  } finally {
+    window.clearTimeout(timeout);
+    signal?.removeEventListener('abort', abortFromCaller);
+  }
+}
+
 export async function generatePlan(req: PlanRequest): Promise<PlanResponse> {
   if (USE_MOCK_API) {
     await new Promise<void>((resolve) => setTimeout(resolve, 400));
-
-    return calculateMockPlan({
-      budget_pkr: req.budget_pkr,
-      days: req.days,
-      headcount: req.headcount,
-      meals_per_day: req.meals_per_day,
-      zone_id: req.zone_id ?? 'G_SECTORS',
-      excluded_sku_ids: req.excluded_sku_ids,
-      schedule: createMockSchedule(req.days, req.meals_per_day),
-    });
+    return generateMockPlan(req);
   }
 
   return requestJson<PlanResponse>('/plan', req);
@@ -116,7 +135,7 @@ export async function generatePlan(req: PlanRequest): Promise<PlanResponse> {
 
 export async function recalculatePlan(req: RecalculateRequest): Promise<PlanResponse> {
   if (USE_MOCK_API) {
-    return calculateMockPlan(req);
+    return recalculateMockPlan(req);
   }
 
   return requestJson<PlanResponse>('/recalculate', req);

@@ -1,11 +1,12 @@
 import { useCallback, useRef, useState } from 'react';
-import type { ZoneId } from '../types/api';
+import type { LocationSuggestion, ZoneId } from '../types/api';
 
 interface LocationState {
   zone_id: ZoneId | null;
   lat: number | null;
   lng: number | null;
-  status: 'idle' | 'locating' | 'granted' | 'fallback';
+  location_label: string | null;
+  status: 'idle' | 'locating' | 'granted' | 'selected' | 'fallback';
 }
 
 export function useGeolocation() {
@@ -13,6 +14,7 @@ export function useGeolocation() {
     zone_id: 'G_SECTORS',
     lat: null,
     lng: null,
+    location_label: null,
     status: 'idle',
   });
   const latestRequest = useRef(0);
@@ -21,7 +23,12 @@ export function useGeolocation() {
     const request = ++latestRequest.current;
     const fallBack = () => {
       if (request === latestRequest.current) {
-        setLocation((current) => ({ ...current, status: 'fallback' }));
+        setLocation((current) => {
+          if (current.lat !== null && current.lng !== null) {
+            return { ...current, status: current.location_label ? 'selected' : 'granted' };
+          }
+          return { ...current, status: 'fallback' };
+        });
       }
     };
 
@@ -35,7 +42,7 @@ export function useGeolocation() {
       navigator.geolocation.getCurrentPosition(
         ({ coords }) => {
           if (request === latestRequest.current) {
-            setLocation({ zone_id: null, lat: coords.latitude, lng: coords.longitude, status: 'granted' });
+            setLocation({ zone_id: null, lat: coords.latitude, lng: coords.longitude, location_label: null, status: 'granted' });
           }
         },
         fallBack,
@@ -48,8 +55,19 @@ export function useGeolocation() {
 
   const selectManualZone = useCallback((zoneId: ZoneId) => {
     latestRequest.current += 1;
-    setLocation({ zone_id: zoneId, lat: null, lng: null, status: 'idle' });
+    setLocation({ zone_id: zoneId, lat: null, lng: null, location_label: null, status: 'idle' });
   }, []);
 
-  return { ...location, requestLocation, selectManualZone };
+  const selectArea = useCallback((area: LocationSuggestion) => {
+    latestRequest.current += 1;
+    setLocation({
+      zone_id: null,
+      lat: area.lat,
+      lng: area.lng,
+      location_label: area.label,
+      status: 'selected',
+    });
+  }, []);
+
+  return { ...location, requestLocation, selectManualZone, selectArea };
 }

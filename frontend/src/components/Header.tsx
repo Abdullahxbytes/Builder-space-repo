@@ -1,4 +1,4 @@
-import { CalendarDays, ChartNoAxesColumnIncreasing, Leaf, ShoppingBasket, ShoppingCart, Utensils } from 'lucide-react';
+import { CalendarDays, ChartNoAxesColumnIncreasing, Leaf, MapPin, ShoppingBasket, ShoppingCart, Utensils } from '../icons';
 import type { MouseEvent, ReactNode } from 'react';
 import { translations, type Language } from '../i18n/translations';
 
@@ -43,11 +43,17 @@ function Brand({ language }: { language: Language }) {
   );
 }
 
-export function Header({ language, onLanguageChange, action }: { language: Language; onLanguageChange: (language: Language) => void; action?: ReactNode }) {
+export function Header({ language, onLanguageChange, locationLabel, action }: {
+  language: Language;
+  onLanguageChange: (language: Language) => void;
+  locationLabel: string;
+  action?: ReactNode;
+}) {
   const t = translations[language];
   return (
     <header className="app-header">
       <div className="mobile-brand"><Brand language={language} /></div>
+      <div className="header-location"><MapPin aria-hidden="true" /><span>{locationLabel}</span></div>
       <div role="group" aria-label={t.language} className="language-toggle">
         {(['en', 'ur'] as const).map((option) => (
           <button
@@ -66,11 +72,19 @@ export function Header({ language, onLanguageChange, action }: { language: Langu
   );
 }
 
-export function Navigation({ language, page, navigate }: { language: Language; page: Page; navigate: (page: Page) => void }) {
+export function Navigation({ language, page, navigate, locationLabel }: {
+  language: Language;
+  page: Page;
+  navigate: (page: Page) => void;
+  locationLabel: string;
+}) {
   const t = translations[language];
   return (
-    <aside className="app-sidebar">
-      <div className="sidebar-brand"><Brand language={language} /></div>
+      <div className="app-sidebar">
+      <div className="sidebar-brand">
+        <Brand language={language} />
+        <div className="sidebar-location"><MapPin aria-hidden="true" /><span>{locationLabel}</span></div>
+      </div>
       <nav aria-label={t.navigation} className="app-navigation">
         {links.map(({ path, label, short, icon: Icon }) => (
           <a key={path} href={path} aria-current={page === path ? 'page' : undefined} aria-label={t[label]} onClick={(event) => handlePageLink(event, path, navigate)}>
@@ -80,6 +94,6 @@ export function Navigation({ language, page, navigate }: { language: Language; p
           </a>
         ))}
       </nav>
-    </aside>
+      </div>
   );
 }

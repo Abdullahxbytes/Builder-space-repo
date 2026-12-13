@@ -1,66 +1,33 @@
-# **BUILDERSPACE CHALLENGE 2026**
+# BuilderSpace Challenge 2026 - Judging Criteria and RationSmart Status
 
-**Judging Criteria**  
-*Think. Ship. Showcase.*   
-*Organized by Google Developer Groups on Campus – Institute of Space Technology (GDGoC IST) in collaboration with Google Developer Group Islamabad*
+The criteria below are retained from the challenge brief in this repository. The status notes describe current code only; they are not a score prediction and do not claim live demo verification.
 
-# **1\. Main Judging Rubric (100 Marks)**
+## Main judging rubric (100 marks)
 
-| \# | Judging Category | Evaluation Criteria | Marks |
-| :---- | :---- | :---- | :---- |
-| **1** | **Problem Understanding, Solution & Innovation** | Problem clarity, relevance, effectiveness of the proposed solution, originality, and innovation. | 20 |
-| **2** | **Functionality, Technical Implementation & Google Ecosystem Integration** | Working features, technical architecture, code quality, API and database integration, reliability, technical complexity, and meaningful use of Google technologies. | 35 |
-| **3** | **Event-Day Challenge Implementation** | Will be announced on event day. | 15 |
-| **4** | **UI/UX & User Experience** | Interface design, navigation, accessibility, consistency, and overall usability. | 15 |
-| **5** | **Demo Video & Real-World Potential** | Quality of product demonstration, working functionality, practical applicability, scalability, and future potential. | 15 |
-|  | **TOTAL** |  | **100** |
+| Category | Evaluation focus | Marks |
+| --- | --- | ---: |
+| Problem Understanding, Solution and Innovation | Problem clarity, relevance, effectiveness, originality, innovation | 20 |
+| Functionality, Technical Implementation and Google Ecosystem Integration | Working features, architecture, code quality, API/database integration, reliability, technical complexity, meaningful Google technology use | 35 |
+| Event-Day Challenge Implementation | Event-day requirements, technical deliverables, Google developer tools, implementation evidence | 15 |
+| UI/UX and User Experience | Visual consistency, navigation, accessibility, usability, product experience | 15 |
+| Demo Video and Real-World Potential | Working demonstration, key features, applicability, scalability, future potential | 15 |
+| **Total** |  | **100** |
 
-## **Evaluation Guidelines**
+## Evaluation guidelines from the challenge brief
 
-**1\. Problem Understanding, Solution & Innovation (20 Marks)**
+- **Problem and solution:** explain the problem, its real-world importance, how the product addresses it, and what is original.
+- **Technical implementation:** demonstrate working features, architecture, code quality, APIs/data integration, error handling, and reliability. The brief lists Gemini, Firebase, Google Cloud, Gemma, Google Maps Platform, and BigQuery as examples of Google technologies.
+- **Event-day work:** implement the announced event-day challenge and show evidence of the deliverables.
+- **UI/UX:** demonstrate navigation, consistency, usability, and accessibility.
+- **Demo and potential:** show the working product and explain practical use and future development.
+- Teams must follow event deadlines, submit deliverables on time, and demonstrate actual product use of any claimed technologies.
 
-* Clarity and understanding of the problem.  
-* Relevance and real-world importance.  
-* Effectiveness of the proposed solution.  
-* Originality and creativity.
+## RationSmart implementation status
 
-**2\. Functionality, Technical Implementation & Google Ecosystem Integration (35 Marks)**
+- Core product features are implemented in this repository: meal planning, deterministic grocery estimates, pantry and dietary handling, retailer comparison, Geoapify place discovery, and optional Groq integration.
+- The frontend has mobile-oriented layout and accessible form/status patterns. A full assistive-technology and physical-device audit is not asserted here.
+- Current code uses Groq for AI and Geoapify for geocoding/POIs. A Google Maps URL is emitted as a place link; this is not Google Maps Platform integration. Gemini, Firebase, Google Cloud, Gemma, and BigQuery are not connected in the current runtime.
+- No event-day challenge specification is included in this repository, so event-day completion cannot be assessed here.
+- Live retailer prices, shop inventory, actual checkout, and a verified deployment are not part of the current implementation evidence.
 
-* Functionality of core product features.  
-* Code quality and system architecture.  
-* API and database integration.  
-* Error handling and reliability.  
-* Meaningful integration of Google technologies such as Gemini, Firebase, Google Cloud, Gemma, Google Maps Platform, and BigQuery.
-
-**3\. Event-Day Challenge Implementation (15 Marks)**
-
-* Completion of all assigned event-day requirements.  
-* Quality of technical deliverables.  
-* Effective use of Google developer tools.  
-* Evidence of actual implementation and development.
-
-**4\. UI/UX & User Experience (15 Marks)**
-
-* Visual design and consistency.  
-* Ease of navigation.  
-* User-friendliness and accessibility.  
-* Overall product experience.
-
-**5\. Demo Video  & Real-World Potential (15 Marks)**
-
-* Successful demonstration of the working product.  
-* Demonstration of key features and improvements.  
-* Practical applicability.  
-* Potential for scalability and further development.
-
-# **2\. General Judging Guidelines**
-
-1. All teams must follow the same event-day timeline and submission deadline.  
-2. Teams may continue working on products developed before the event.  
-3. Google technology integration must be meaningful and contribute to the product.  
-4. Google tools usage should be evaluated based on actual application and evidence, not simply tool access.  
-5. All teams must submit their deliverables before the announced deadline.
-
-**BuilderSpace Challenge 2026**  
-*Think. Ship. Showcase*  
-Organized by Google Developer Groups on Campus – Institute of Space Technology (GDGoC IST) in collaboration with Google Developer Group Islamabad
+This judging brief is a competition document, not a product requirement that changes the RationSmart MVP scope. For current implementation detail see [the source of truth](source_of_truth.md).

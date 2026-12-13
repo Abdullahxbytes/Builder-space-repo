@@ -1,0 +1,2409 @@
+[
+  {
+    "store_id": "imtiaz",
+    "name_en": "Imtiaz Super Market",
+    "name_ur": "Imtiaz Super Market",
+    "store_url": "https://shop.imtiaz.com.pk/catalog/home",
+    "estimated_delivery_mins": 90,
+    "free_delivery_threshold_pkr": 3500,
+    "zone_fees": {
+      "F_SECTORS": 150,
+      "G_SECTORS": 150,
+      "I_SECTORS": 220,
+      "E_SECTORS": 180,
+      "BLUE_AREA": 120,
+      "DHA_BAHRIA": 300
+    },
+    "price_basis": "illustrative_estimate",
+    "products": {
+      "atta_wheat": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 170,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 790,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "cooking_oil": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 285,
+            "label": "500 ml pouch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 550,
+            "label": "1 L bottle"
+          }
+        ]
+      },
+      "ghee": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 420,
+            "label": "500 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 820,
+            "label": "1 L tin"
+          }
+        ]
+      },
+      "eggs": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 220,
+            "label": "6 eggs"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 430,
+            "label": "12 eggs"
+          }
+        ]
+      },
+      "chicken": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 340,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 660,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_channa": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 190,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 360,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_masoor": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 175,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 330,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_mash": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 220,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 420,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "moong_daal": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 210,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 400,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "white_chana": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 190,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 360,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "basmati_rice": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 420,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 1950,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "potatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 60,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 110,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "onions": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 70,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 130,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "tomatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 100,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 180,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "peas": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 250,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 470,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "spinach": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 120,
+            "label": "500 g bunch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 220,
+            "label": "1 kg bunch"
+          }
+        ]
+      },
+      "yogurt": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 180,
+            "label": "500 g tub"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 340,
+            "label": "1 kg tub"
+          }
+        ]
+      },
+      "gram_flour": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 180,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 345,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "milk_pack": {
+        "packs": [
+          {
+            "pack_size": 250,
+            "price_pkr": 75,
+            "label": "250 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 280,
+            "label": "1 L pack"
+          }
+        ]
+      },
+      "tea_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 185,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 430,
+            "label": "250 g pack"
+          }
+        ]
+      },
+      "sugar": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 175,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 800,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "salt": {
+        "packs": [
+          {
+            "pack_size": 800,
+            "price_pkr": 70,
+            "label": "800 g pack"
+          },
+          {
+            "pack_size": 1500,
+            "price_pkr": 125,
+            "label": "1.5 kg pack"
+          }
+        ]
+      },
+      "red_chili": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 125,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 235,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "turmeric": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 75,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 140,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "cumin": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 140,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 265,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "coriander_powder": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 120,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 225,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "garam_masala": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 100,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 185,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "ginger_garlic": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 135,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 310,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "green_chili": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 110,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 250,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "lemon": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 150,
+            "label": "6 lemons"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 280,
+            "label": "12 lemons"
+          }
+        ]
+      },
+      "coriander_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 40,
+            "label": "100 g bunch"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 85,
+            "label": "250 g bunch"
+          }
+        ]
+      },
+      "whole_spices": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 150,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 280,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "bread": {
+        "packs": [
+          {
+            "pack_size": 1,
+            "price_pkr": 180,
+            "label": "1 loaf"
+          },
+          {
+            "pack_size": 2,
+            "price_pkr": 340,
+            "label": "2 loaves"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "store_id": "metro",
+    "name_en": "METRO Online",
+    "name_ur": "METRO Online",
+    "store_url": "https://www.metro-online.pk/",
+    "estimated_delivery_mins": 180,
+    "free_delivery_threshold_pkr": 5000,
+    "zone_fees": {
+      "F_SECTORS": 160,
+      "G_SECTORS": 150,
+      "I_SECTORS": 210,
+      "E_SECTORS": 170,
+      "BLUE_AREA": 140,
+      "DHA_BAHRIA": 280
+    },
+    "price_basis": "illustrative_estimate",
+    "products": {
+      "atta_wheat": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 165,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 775,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "cooking_oil": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 280,
+            "label": "500 ml pouch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 540,
+            "label": "1 L bottle"
+          }
+        ]
+      },
+      "ghee": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 410,
+            "label": "500 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 805,
+            "label": "1 L tin"
+          }
+        ]
+      },
+      "eggs": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 215,
+            "label": "6 eggs"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 420,
+            "label": "12 eggs"
+          }
+        ]
+      },
+      "chicken": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 335,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 645,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_channa": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 185,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 355,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_masoor": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 170,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 325,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_mash": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 215,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 410,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "moong_daal": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 205,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 390,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "white_chana": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 185,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 355,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "basmati_rice": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 410,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 1910,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "potatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 60,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 110,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "onions": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 70,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 125,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "tomatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 100,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 175,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "peas": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 245,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 460,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "spinach": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 120,
+            "label": "500 g bunch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 215,
+            "label": "1 kg bunch"
+          }
+        ]
+      },
+      "yogurt": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 175,
+            "label": "500 g tub"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 335,
+            "label": "1 kg tub"
+          }
+        ]
+      },
+      "gram_flour": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 175,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 340,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "milk_pack": {
+        "packs": [
+          {
+            "pack_size": 250,
+            "price_pkr": 75,
+            "label": "250 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 275,
+            "label": "1 L pack"
+          }
+        ]
+      },
+      "tea_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 180,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 420,
+            "label": "250 g pack"
+          }
+        ]
+      },
+      "sugar": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 170,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 785,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "salt": {
+        "packs": [
+          {
+            "pack_size": 800,
+            "price_pkr": 70,
+            "label": "800 g pack"
+          },
+          {
+            "pack_size": 1500,
+            "price_pkr": 125,
+            "label": "1.5 kg pack"
+          }
+        ]
+      },
+      "red_chili": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 125,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 230,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "turmeric": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 75,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 135,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "cumin": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 135,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 260,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "coriander_powder": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 120,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 220,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "garam_masala": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 100,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 180,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "ginger_garlic": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 130,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 305,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "green_chili": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 110,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 245,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "lemon": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 145,
+            "label": "6 lemons"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 275,
+            "label": "12 lemons"
+          }
+        ]
+      },
+      "coriander_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 40,
+            "label": "100 g bunch"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 85,
+            "label": "250 g bunch"
+          }
+        ]
+      },
+      "whole_spices": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 145,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 275,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "bread": {
+        "packs": [
+          {
+            "pack_size": 1,
+            "price_pkr": 175,
+            "label": "1 loaf"
+          },
+          {
+            "pack_size": 2,
+            "price_pkr": 335,
+            "label": "2 loaves"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "store_id": "alfatah",
+    "name_en": "Al-Fatah",
+    "name_ur": "Al-Fatah",
+    "store_url": "https://alfatah.pk/pages/grocery-foods",
+    "estimated_delivery_mins": 120,
+    "free_delivery_threshold_pkr": 4000,
+    "zone_fees": {
+      "F_SECTORS": 120,
+      "G_SECTORS": 180,
+      "I_SECTORS": 250,
+      "E_SECTORS": 130,
+      "BLUE_AREA": 100,
+      "DHA_BAHRIA": 320
+    },
+    "price_basis": "illustrative_estimate",
+    "products": {
+      "atta_wheat": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 175,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 820,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "cooking_oil": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 310,
+            "label": "500 ml pouch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 620,
+            "label": "1 L bottle"
+          }
+        ]
+      },
+      "ghee": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 435,
+            "label": "500 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 855,
+            "label": "1 L tin"
+          }
+        ]
+      },
+      "eggs": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 165,
+            "label": "6 eggs"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 320,
+            "label": "12 eggs"
+          }
+        ]
+      },
+      "chicken": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 355,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 685,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_channa": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 200,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 375,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_masoor": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 180,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 345,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_mash": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 230,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 435,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "moong_daal": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 220,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 415,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "white_chana": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 200,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 375,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "basmati_rice": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 435,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 2030,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "potatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 60,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 115,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "onions": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 75,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 135,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "tomatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 105,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 185,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "peas": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 260,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 490,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "spinach": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 125,
+            "label": "500 g bunch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 230,
+            "label": "1 kg bunch"
+          }
+        ]
+      },
+      "yogurt": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 185,
+            "label": "500 g tub"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 355,
+            "label": "1 kg tub"
+          }
+        ]
+      },
+      "gram_flour": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 185,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 360,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "milk_pack": {
+        "packs": [
+          {
+            "pack_size": 250,
+            "price_pkr": 80,
+            "label": "250 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 290,
+            "label": "1 L pack"
+          }
+        ]
+      },
+      "tea_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 190,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 445,
+            "label": "250 g pack"
+          }
+        ]
+      },
+      "sugar": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 180,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 830,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "salt": {
+        "packs": [
+          {
+            "pack_size": 800,
+            "price_pkr": 75,
+            "label": "800 g pack"
+          },
+          {
+            "pack_size": 1500,
+            "price_pkr": 130,
+            "label": "1.5 kg pack"
+          }
+        ]
+      },
+      "red_chili": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 130,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 245,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "turmeric": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 80,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 145,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "cumin": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 145,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 275,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "coriander_powder": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 125,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 235,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "garam_masala": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 105,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 190,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "ginger_garlic": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 140,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 320,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "green_chili": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 115,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 260,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "lemon": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 155,
+            "label": "6 lemons"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 290,
+            "label": "12 lemons"
+          }
+        ]
+      },
+      "coriander_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 40,
+            "label": "100 g bunch"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 90,
+            "label": "250 g bunch"
+          }
+        ]
+      },
+      "whole_spices": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 155,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 290,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "bread": {
+        "packs": [
+          {
+            "pack_size": 1,
+            "price_pkr": 185,
+            "label": "1 loaf"
+          },
+          {
+            "pack_size": 2,
+            "price_pkr": 355,
+            "label": "2 loaves"
+          }
+        ]
+      }
+    },
+    "price_notes": "Oil and egg example prices aligned to public Al-Fatah listings; other store and SKU prices remain illustrative estimates.",
+    "reference_prices_checked_on": "2026-12-11"
+  },
+  {
+    "store_id": "kravemart",
+    "name_en": "Krave Mart",
+    "name_ur": "Krave Mart",
+    "store_url": "https://www.kravemart.com/",
+    "estimated_delivery_mins": 35,
+    "free_delivery_threshold_pkr": 2500,
+    "zone_fees": {
+      "F_SECTORS": 90,
+      "G_SECTORS": 100,
+      "I_SECTORS": 160,
+      "E_SECTORS": 110,
+      "BLUE_AREA": 110,
+      "DHA_BAHRIA": 250
+    },
+    "price_basis": "illustrative_estimate",
+    "products": {
+      "atta_wheat": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 180,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 835,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "cooking_oil": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 300,
+            "label": "500 ml pouch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 585,
+            "label": "1 L bottle"
+          }
+        ]
+      },
+      "ghee": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 445,
+            "label": "500 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 870,
+            "label": "1 L tin"
+          }
+        ]
+      },
+      "eggs": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 235,
+            "label": "6 eggs"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 455,
+            "label": "12 eggs"
+          }
+        ]
+      },
+      "chicken": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 360,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 700,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_channa": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 200,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 380,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_masoor": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 185,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 350,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_mash": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 235,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 445,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "moong_daal": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 225,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 425,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "white_chana": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 200,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 380,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "basmati_rice": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 445,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 2065,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "potatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 65,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 115,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "onions": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 75,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 140,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "tomatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 105,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 190,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "peas": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 265,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 500,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "spinach": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 125,
+            "label": "500 g bunch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 235,
+            "label": "1 kg bunch"
+          }
+        ]
+      },
+      "yogurt": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 190,
+            "label": "500 g tub"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 360,
+            "label": "1 kg tub"
+          }
+        ]
+      },
+      "gram_flour": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 190,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 365,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "milk_pack": {
+        "packs": [
+          {
+            "pack_size": 250,
+            "price_pkr": 80,
+            "label": "250 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 295,
+            "label": "1 L pack"
+          }
+        ]
+      },
+      "tea_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 195,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 455,
+            "label": "250 g pack"
+          }
+        ]
+      },
+      "sugar": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 185,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 850,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "salt": {
+        "packs": [
+          {
+            "pack_size": 800,
+            "price_pkr": 75,
+            "label": "800 g pack"
+          },
+          {
+            "pack_size": 1500,
+            "price_pkr": 135,
+            "label": "1.5 kg pack"
+          }
+        ]
+      },
+      "red_chili": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 135,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 250,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "turmeric": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 80,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 150,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "cumin": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 150,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 280,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "coriander_powder": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 125,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 240,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "garam_masala": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 105,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 195,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "ginger_garlic": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 145,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 330,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "green_chili": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 115,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 265,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "lemon": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 160,
+            "label": "6 lemons"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 295,
+            "label": "12 lemons"
+          }
+        ]
+      },
+      "coriander_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 40,
+            "label": "100 g bunch"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 90,
+            "label": "250 g bunch"
+          }
+        ]
+      },
+      "whole_spices": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 160,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 295,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "bread": {
+        "packs": [
+          {
+            "pack_size": 1,
+            "price_pkr": 190,
+            "label": "1 loaf"
+          },
+          {
+            "pack_size": 2,
+            "price_pkr": 360,
+            "label": "2 loaves"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "store_id": "pandamart",
+    "name_en": "pandamart",
+    "name_ur": "pandamart",
+    "store_url": "https://www.foodpanda.pk/groceries/",
+    "estimated_delivery_mins": 30,
+    "free_delivery_threshold_pkr": 3000,
+    "zone_fees": {
+      "F_SECTORS": 130,
+      "G_SECTORS": 120,
+      "I_SECTORS": 180,
+      "E_SECTORS": 150,
+      "BLUE_AREA": 100,
+      "DHA_BAHRIA": 260
+    },
+    "price_basis": "illustrative_estimate",
+    "products": {
+      "atta_wheat": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 185,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 870,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "cooking_oil": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 315,
+            "label": "500 ml pouch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 605,
+            "label": "1 L bottle"
+          }
+        ]
+      },
+      "ghee": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 460,
+            "label": "500 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 900,
+            "label": "1 L tin"
+          }
+        ]
+      },
+      "eggs": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 240,
+            "label": "6 eggs"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 475,
+            "label": "12 eggs"
+          }
+        ]
+      },
+      "chicken": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 375,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 725,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_channa": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 210,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 395,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_masoor": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 195,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 365,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "daal_mash": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 240,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 460,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "moong_daal": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 230,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 440,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "white_chana": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 210,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 395,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "basmati_rice": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 460,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 2145,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "potatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 65,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 120,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "onions": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 75,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 145,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "tomatoes": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 110,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 200,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "peas": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 275,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 515,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "spinach": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 130,
+            "label": "500 g bunch"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 240,
+            "label": "1 kg bunch"
+          }
+        ]
+      },
+      "yogurt": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 200,
+            "label": "500 g tub"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 375,
+            "label": "1 kg tub"
+          }
+        ]
+      },
+      "gram_flour": {
+        "packs": [
+          {
+            "pack_size": 500,
+            "price_pkr": 200,
+            "label": "500 g pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 380,
+            "label": "1 kg pack"
+          }
+        ]
+      },
+      "milk_pack": {
+        "packs": [
+          {
+            "pack_size": 250,
+            "price_pkr": 85,
+            "label": "250 ml pack"
+          },
+          {
+            "pack_size": 1000,
+            "price_pkr": 310,
+            "label": "1 L pack"
+          }
+        ]
+      },
+      "tea_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 205,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 475,
+            "label": "250 g pack"
+          }
+        ]
+      },
+      "sugar": {
+        "packs": [
+          {
+            "pack_size": 1000,
+            "price_pkr": 195,
+            "label": "1 kg bag"
+          },
+          {
+            "pack_size": 5000,
+            "price_pkr": 880,
+            "label": "5 kg bag"
+          }
+        ]
+      },
+      "salt": {
+        "packs": [
+          {
+            "pack_size": 800,
+            "price_pkr": 75,
+            "label": "800 g pack"
+          },
+          {
+            "pack_size": 1500,
+            "price_pkr": 140,
+            "label": "1.5 kg pack"
+          }
+        ]
+      },
+      "red_chili": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 140,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 260,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "turmeric": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 85,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 155,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "cumin": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 155,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 290,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "coriander_powder": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 130,
+            "label": "100 g pack"
+          },
+          {
+            "pack_size": 200,
+            "price_pkr": 250,
+            "label": "200 g pack"
+          }
+        ]
+      },
+      "garam_masala": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 110,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 205,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "ginger_garlic": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 150,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 340,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "green_chili": {
+        "packs": [
+          {
+            "pack_size": 200,
+            "price_pkr": 120,
+            "label": "200 g pack"
+          },
+          {
+            "pack_size": 500,
+            "price_pkr": 275,
+            "label": "500 g pack"
+          }
+        ]
+      },
+      "lemon": {
+        "packs": [
+          {
+            "pack_size": 6,
+            "price_pkr": 165,
+            "label": "6 lemons"
+          },
+          {
+            "pack_size": 12,
+            "price_pkr": 310,
+            "label": "12 lemons"
+          }
+        ]
+      },
+      "coriander_leaves": {
+        "packs": [
+          {
+            "pack_size": 100,
+            "price_pkr": 45,
+            "label": "100 g bunch"
+          },
+          {
+            "pack_size": 250,
+            "price_pkr": 95,
+            "label": "250 g bunch"
+          }
+        ]
+      },
+      "whole_spices": {
+        "packs": [
+          {
+            "pack_size": 50,
+            "price_pkr": 165,
+            "label": "50 g pack"
+          },
+          {
+            "pack_size": 100,
+            "price_pkr": 310,
+            "label": "100 g pack"
+          }
+        ]
+      },
+      "bread": {
+        "packs": [
+          {
+            "pack_size": 1,
+            "price_pkr": 200,
+            "label": "1 loaf"
+          },
+          {
+            "pack_size": 2,
+            "price_pkr": 375,
+            "label": "2 loaves"
+          }
+        ]
+      }
+    }
+  }
+]

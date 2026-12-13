@@ -1,0 +1,11 @@
+{
+  "default_zone_id": "G_SECTORS",
+  "zones": [
+    {"zone_id":"F_SECTORS","name_en":"F Sectors","name_ur":"F sectors","sectors":["F-6","F-7","F-8","F-10","F-11"],"center":{"lat":33.729,"lng":73.075},"bounds":{"south":33.695,"north":33.765,"west":73.035,"east":73.115}},
+    {"zone_id":"G_SECTORS","name_en":"G Sectors","name_ur":"G sectors","sectors":["G-6","G-7","G-8","G-9","G-10","G-11"],"center":{"lat":33.700,"lng":73.058},"bounds":{"south":33.665,"north":33.735,"west":73.020,"east":73.100}},
+    {"zone_id":"I_SECTORS","name_en":"I Sectors","name_ur":"I sectors","sectors":["I-8","I-9","I-10"],"center":{"lat":33.642,"lng":73.078},"bounds":{"south":33.605,"north":33.675,"west":73.035,"east":73.125}},
+    {"zone_id":"E_SECTORS","name_en":"E Sectors","name_ur":"E sectors","sectors":["E-7","E-11"],"center":{"lat":33.710,"lng":73.034},"bounds":{"south":33.675,"north":33.750,"west":72.995,"east":73.065}},
+    {"zone_id":"BLUE_AREA","name_en":"Blue Area","name_ur":"Blue area","sectors":["Blue Area","F-8 Markaz","G-8 Markaz"],"center":{"lat":33.709,"lng":73.067},"bounds":{"south":33.690,"north":33.730,"west":73.045,"east":73.088}},
+    {"zone_id":"DHA_BAHRIA","name_en":"DHA and Bahria Town","name_ur":"DHA aur Bahria Town","sectors":["DHA Phase 1-5","Bahria Town Phase 1-8"],"center":{"lat":33.520,"lng":73.125},"bounds":{"south":33.415,"north":33.625,"west":72.990,"east":73.260}}
+  ]
+}

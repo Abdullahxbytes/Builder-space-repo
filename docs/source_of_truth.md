@@ -1,56 +1,67 @@
-# SOURCE OF TRUTH — RationSmart (راشن سمارٹ)
+# RationSmart Source of Truth
 
-## 1. Product Vision & Elevator Pitch
-**RationSmart** is a mobile-first, bilingual (**English & Roman Urdu**) budget grocery and meal-planning web application built for middle-class Pakistani households (starting with **Islamabad** for the hackathon MVP).
+**Implementation review date:** 2026-12-13. This describes the code and checked-in datasets in this repository, not future plans or live production behavior.
 
-Given a household's **grocery budget (PKR)**, **number of days**, **headcount**, **meals per day**, **Islamabad location**, and **items already at home**, **RationSmart** curates a culturally authentic Pakistani meal plan from **15 everyday household dishes**, computes exact retail pack quantities using a **15% upward pack-size tolerance rule**, adds zone-based **delivery fees**, and ranks Islamabad online grocery stores in **ascending order of total checkout cost** (cheapest store at `#1`).
+## Product scope
 
----
+RationSmart is a bilingual, mobile-first Islamabad grocery and Pakistani meal-planning web app. It accepts a household budget, plan length, headcount, meals per day, location, pantry exclusions, preferences, and supported dietary conditions. It returns a meal schedule, estimated shopping baskets, and an optional nearby-shop split estimate.
 
-## 2. Target User Persona
-- **Primary User:** Budget-conscious middle-class Pakistani households, salaried families, and shared student/bachelor flats living in **Islamabad** (F, G, I, E sectors, Blue Area, DHA/Bahria).
-- **Core Pain Points:**
-  1. Grocery budgets get blown because meal planning is disconnected from actual store pack sizes (e.g., buying a 1L oil pouch when 300ml is needed, or overbuying meat/daal).
-  2. Comparing carts across multiple online platforms (Imtiaz, Metro, Al-Fatah, Krave Mart, pandamart) plus delivery charges manually is tedious.
-  3. Existing Western meal apps do not understand Pakistani staples (*atta, daal, masalas, karahi, pulao*), retail pack increments, or **Roman Urdu**.
+There is no user database or account system. Language and planner inputs are stored in browser local storage. The app does not take payment, create retailer carts, or place orders.
 
----
+## Implemented catalogs
 
-## 3. Locked MVP Scope (In-Scope vs. Out-of-Scope)
+- `backend/data/recipes.json`: 15 lunch/dinner recipes: `daal_channa`, `daal_masoor`, `daal_mash`, `aloo_mutter`, `aloo_palak`, `kadhi_pakora`, `white_chanay`, `anda_chana`, `aloo_anday`, `chicken_pulao`, `aloo_chicken`, `chicken_karahi`, `chicken_qorma`, `chicken_handi`, and `chicken_nihari`.
+- `backend/data/skus.json`: 33 canonical grocery SKUs, with English and Roman Urdu names and units (`g`, `ml`, `pcs`).
+- `backend/data/stores_islamabad.json`: five configured online retailer price tables, estimated delivery times, six-zone fees, and free-delivery thresholds.
+- `backend/data/islamabad_zones.json`: six broad manual selector groups: F, G, I, E, Blue Area, and DHA/Bahria.
+- `backend/data/gov_rates_islamabad.json`: last-good USC listing and PBS weekly SPI reference snapshot. This is reference pricing, not a local shop inventory feed.
+- `backend/data/islamabad_boundary.geojson`: ICT point-in-polygon boundary used to reject GPS coordinates outside Islamabad and filter nearby POIs.
 
-### Strictly IN-SCOPE (24-Hour Hackathon MVP)
-1. **User Inputs:**
-   - Total grocery budget in PKR (`budget_pkr`, integer, e.g., `5000`).
-   - Number of days (`days`, integer `1–14`).
-   - Household headcount (`headcount`, integer `1–15`).
-   - Meals per day (`meals_per_day`, integer `2` [Lunch + Dinner] or `3` [Breakfast + Lunch + Dinner]).
-   - User location (`lat`/`lng` via browser Geolocation API OR manual Islamabad sector selector fallback).
-   - Pantry exclusions:
-     - Interactive checkbox list of common staples/masalas already at home.
-     - Optional free-text input in English or Roman Urdu (e.g., *"ghar mein 5kg atta, namak aur haldi pari hai"*).
-   - Optional meal preference note in English or Roman Urdu (e.g., *"zyada daal, bachon ke liye kam mirch, Friday ko pulao"*).
-2. **Bilingual UI (`en` & `ur`):**
-   - Instant toggle between **English** and **Roman Urdu** across all labels, buttons, dish names, and AI tips.
-3. **15 Predefined Pakistani Household Dishes:**
-   - Curated pool of 15 authentic Pakistani dishes across Economy, Mid, and Treat tiers (see `SCORING.md`).
-4. **Hybrid AI + Deterministic Pricing Engine:**
-   - **Groq LLM (`llama-3.3-70b-versatile`)** selects a varied, culturally sensible dish plan and parses Roman Urdu pantry text into SKU exclusions.
-   - **Deterministic Python Engine** scales raw ingredients, subtracts pantry exclusions, applies the **15% pack-sizing tolerance rule**, calculates Islamabad zone delivery fees, and ranks all 5 Islamabad online stores cheapest-first.
-   - **Conditional AI Bachat Advisor** triggers *only* if the cheapest store exceeds `budget_pkr`, proposing a concrete 1-tap dish swap.
-5. **Store Ranking & Actionable Checkout Output:**
-   - Single cheapest Islamabad store highlighted at `#1` with full itemized retail pack cart, subtotal, delivery fee, grand total, and direct store link/order checklist, followed by remaining stores in ascending price order.
+The loader validates recipe/SKU references, store pack coverage, zone fees, and its JSON catalogs at application startup. The ICT GeoJSON boundary is loaded by location logic when needed. `islamabad_outlets.json` is loaded and structurally checked; live nearby discovery uses Geoapify results, not those anchor records.
 
-### Strictly OUT-OF-SCOPE (Do Not Build in Hackathon)
-- Live web scraping of store websites or Pakistan Bureau of Statistics (PBS) portals (use curated JSON snapshot in `backend/data/`).
-- Local neighborhood *karyana* or Utility Stores offline inventory sync.
-- User authentication, login/signup, OAuth, or persistent user accounts.
-- In-app payment gateway integration or direct third-party cart API checkout.
-- Native Android/iOS builds (build a mobile-first responsive web app / PWA).
+## Core rules
 
----
+1. Groq may choose recipes and suggest pantry exclusions, but Python owns all quantities, pack selection, delivery math, store ranking, and savings arithmetic.
+2. Pack sizing uses deterministic selection with an upward tolerance of 15% on the best lower capacity. For example, oil needs of 550 ml or 570 ml can use 500 ml; 650 ml or 700 ml require the next suitable capacity. Multiple packs are considered.
+3. Meal ingredients are multiplied by headcount and aggregated across all days. Three-meal plans add breakfast staples per person per day, subject to applicable restrictions.
+4. Pantry checkboxes, deterministic text parsing, and valid AI-parsed SKU IDs are combined before retailer pricing. Unknown checkbox SKU IDs are rejected.
+5. Five purchaseable retailer quotes are sorted by `(total_cost_pkr, estimated_delivery_mins)`. Each total includes its configured delivery fee unless the basket meets that store's free-delivery threshold.
+6. The Bachat Advisor is considered only when the cheapest purchaseable retailer estimate exceeds the budget. Python validates any proposed swap and computes its savings.
+7. Recalculation uses the supplied schedule and restrictions without calling the meal-curation request.
+8. Medical and allergy filters are deterministic but are not clinical advice or a guarantee against cross-contact. Users must check product labels and consult a clinician where appropriate.
 
-## 4. Non-Negotiable Engineering Invariants
-1. **Zero LLM Math:** The Groq LLM must **never** calculate ingredient grams, retail pack counts, delivery fees, or PKR totals. All arithmetic runs in deterministic Python code.
-2. **15% Pack-Size Rule:** Retail packs are selected using the exact `1.15x` upward tolerance rule defined in `SCORING.md` (e.g., `550ml` or `570ml` oil usage maps to a `500ml` pack; `650ml` upgrades to `1000ml`).
-3. **Delivery Fee Inclusion:** Every store's `total_cost_pkr` MUST equal `items_subtotal_pkr + delivery_fee_pkr`, respecting each store's zone fee and free-delivery threshold.
-4. **Graceful Offline/Rate-Limit Fallback:** If Groq API times out or hits a rate limit during the live demo, the backend must seamlessly fall back to a deterministic rule-based meal selector so the app never crashes.
+## Dietary conditions
+
+The nine IDs exposed by `/api/v1/meta` are `high_bp`, `low_bp`, `diabetic_friendly`, `no_eggs`, `no_dairy`, `gluten_free`, `low_uric_acid`, `vegetarian`, and `low_spice_gerd`. Python filters excluded recipes and applies documented ingredient changes. If both blood-pressure IDs are present, `high_bp` takes precedence. English and supported Roman Urdu phrases in `preferences_text` can add conditions; the response returns the effective list.
+
+Specific recipe exclusions and quantity adjustments are documented in [the backend handoff](backend_handoff_md.md) and implemented in `backend/app/dietary.py` and `backend/app/pricing_engine.py`.
+
+## Nearby places and split estimate
+
+Geoapify is used for named location search and nearby place discovery. Nearby discovery requests supermarket and convenience/general-shop categories within 3 km, rejects recognized non-grocery places such as juice shops, and keeps the closest qualifying place for each of two channels: `local_karyana` and `supermarket`. Geoapify returns at most 25 results per category request before local filtering. Results are cached per Python process under coordinates rounded to two decimal places; the cache has no time-based expiry.
+
+The mix assigns each required, non-excluded SKU to the lower estimated line total from the available nearby channels; an exact price tie uses the closer place. It returns up to two stops, map links, item estimates, missing-price rows, and a subtotal. Mix totals exclude delivery. A missing Geoapify key or missing suitable places can produce `best_value_mix: null`. A partial mix has null total and savings.
+
+The displayed place is a Geoapify POI, not proof of an open grocery business, current inventory, or its actual price. The local-shop price table uses available USC/PBS reference rates; the supermarket estimate uses the matched configured retailer table or the Imtiaz table fallback. Savings compare the mix subtotal with the cheapest online retailer estimate, which can include delivery; this is not a like-for-like checkout comparison.
+
+Named location search uses Geoapify's ICT place filter and provider state/country metadata. Search suggestions are not separately point-in-polygon checked against the bundled boundary. The six manual zone groups are not an exhaustive official area/address directory.
+
+## Government reference-rate sync
+
+`backend/app/gov_scraper.py` can parse USC product listings and PBS weekly SPI workbook data, normalize pack units, reject implausible changes, and atomically replace the snapshot while preserving last-good rows for failed sources. Run a manual sync with `python -m app.gov_scraper --sync` from `backend/`. `ENABLE_WEEKLY_CRON=true` enables the optional Saturday 23:00 Asia/Karachi scheduler when APScheduler is installed. Syncing is not live pricing from neighborhood shops.
+
+## Current limits
+
+- Store prices, delivery estimates, and zone fees are not live retailer quotes.
+- Geoapify access and coverage control address suggestions and nearby discovery. There is no static nearby-shop fallback.
+- The multi-shop mix is an estimate, has no delivery charges, and is not a checkout cart or route optimizer.
+- The frontend can run mock/demo mode. `frontend/.env.example` sets `VITE_USE_MOCK_API=false`; if unset, the client defaults to demo mode.
+- Gemini is not connected; Groq is the optional AI provider.
+- Vercel deployment files exist, but a live deployment is not claimed as verified.
+
+## Canonical references
+
+- API schema and examples: [backend/API_CONTRACT.md](../backend/API_CONTRACT.md)
+- Backend operations: [backend/README.md](../backend/README.md)
+- System flow: [architecture_md.md](architecture_md.md)
+- Frontend behavior: [frontend_handoff_md.md](frontend_handoff_md.md)

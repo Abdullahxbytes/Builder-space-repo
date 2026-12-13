@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "coordinate_notice": "These are Islamabad zone-center approximations for nearest-area matching, not verified shop-door coordinates or confirmation that any specific retailer operates at that point.",
+  "outlets": [
+    {"outlet_id":"market_f_sectors","name_en":"F Sectors market area","name_ur":"F Sectors market area","zone_id":"F_SECTORS","lat":33.729,"lng":73.075,"kind":"market_area_proxy","coordinate_basis":"islamabad_zones.json center","verified_branch":false},
+    {"outlet_id":"market_g_sectors","name_en":"G Sectors market area","name_ur":"G Sectors market area","zone_id":"G_SECTORS","lat":33.700,"lng":73.058,"kind":"market_area_proxy","coordinate_basis":"islamabad_zones.json center","verified_branch":false},
+    {"outlet_id":"market_i_sectors","name_en":"I Sectors market area","name_ur":"I Sectors market area","zone_id":"I_SECTORS","lat":33.642,"lng":73.078,"kind":"market_area_proxy","coordinate_basis":"islamabad_zones.json center","verified_branch":false},
+    {"outlet_id":"market_e_sectors","name_en":"E Sectors market area","name_ur":"E Sectors market area","zone_id":"E_SECTORS","lat":33.710,"lng":73.034,"kind":"market_area_proxy","coordinate_basis":"islamabad_zones.json center","verified_branch":false},
+    {"outlet_id":"market_blue_area","name_en":"Blue Area market area","name_ur":"Blue Area market area","zone_id":"BLUE_AREA","lat":33.709,"lng":73.067,"kind":"market_area_proxy","coordinate_basis":"islamabad_zones.json center","verified_branch":false},
+    {"outlet_id":"market_dha_bahria","name_en":"DHA and Bahria market area","name_ur":"DHA and Bahria market area","zone_id":"DHA_BAHRIA","lat":33.520,"lng":73.125,"kind":"market_area_proxy","coordinate_basis":"islamabad_zones.json center","verified_branch":false}
+  ]
+}

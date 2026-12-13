@@ -1,0 +1,11 @@
+.git
+.pytest_cache
+backend/.venv
+backend/**/__pycache__
+backend/.pytest_cache
+backend/.env
+frontend/node_modules
+frontend/dist
+frontend/.env.local
+docs
+antigravity_logs

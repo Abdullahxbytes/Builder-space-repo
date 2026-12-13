@@ -18,6 +18,11 @@ interface WhatsAppListOptions {
   language?: Language;
 }
 
+const copyLabels = {
+  en: { zone: 'Zone', day: 'Day', days: 'Days', person: 'Person', people: 'People', delivery: 'Delivery fee', total: 'Total', onBudget: 'On budget!', under: 'under budget', over: 'over budget' },
+  ur: { zone: 'Ilaqa', day: 'din', days: 'din', person: 'shakhs', people: 'log', delivery: 'Delivery ka kharcha', total: 'Kul kharcha', onBudget: 'Budget ke barabar', under: 'budget se kam', over: 'budget se zyada' },
+} as const;
+
 export function formatWhatsAppList({
   store,
   zone,
@@ -27,26 +32,27 @@ export function formatWhatsAppList({
   language = 'en',
 }: WhatsAppListOptions): string {
   const nameKey = language === 'ur' ? 'name_ur' : 'name_en';
-  const dayLabel = days === 1 ? 'Day' : 'Days';
-  const peopleLabel = headcount === 1 ? 'Person' : 'People';
+  const labels = copyLabels[language];
+  const dayLabel = days === 1 ? labels.day : labels.days;
+  const peopleLabel = headcount === 1 ? labels.person : labels.people;
   const budgetDelta = Math.round((budgetPkr - store.total_cost_pkr) * 100) / 100;
 
-  let budgetStatus = 'On budget!';
+  let budgetStatus: string = labels.onBudget;
   if (budgetDelta > 0) {
-    budgetStatus = `${formatPkr(budgetDelta)} under budget!`;
+    budgetStatus = `${formatPkr(budgetDelta)} ${labels.under}`;
   } else if (budgetDelta < 0) {
-    budgetStatus = `${formatPkr(-budgetDelta)} over budget!`;
+    budgetStatus = `${formatPkr(-budgetDelta)} ${labels.over}`;
   }
 
   const itemLines = store.items.map(
-    (item) => `• ${item[nameKey]} — ${item.pack_label} x${item.pack_count} (${formatPkr(item.line_total_pkr)})`,
+    (item) => `• ${item[nameKey]} — ${item.pack_label} (${formatPkr(item.line_total_pkr)})`,
   );
 
   return [
-    `🛒 RationSmart — ${store[nameKey]}`,
-    `📍 Zone: ${zone[nameKey]} | ${days} ${dayLabel}, ${headcount} ${peopleLabel}`,
+    `RationSmart — ${store[nameKey]}`,
+    `${labels.zone}: ${zone[nameKey]} | ${days} ${dayLabel}, ${headcount} ${peopleLabel}`,
     ...itemLines,
-    `🚚 Delivery Fee: ${formatPkr(store.delivery_fee_pkr)}`,
-    `💰 Total: ${formatPkr(store.total_cost_pkr)} (${budgetStatus})`,
+    `${labels.delivery}: ${formatPkr(store.delivery_fee_pkr)}`,
+    `${labels.total}: ${formatPkr(store.total_cost_pkr)} (${budgetStatus})`,
   ].join('\n');
 }

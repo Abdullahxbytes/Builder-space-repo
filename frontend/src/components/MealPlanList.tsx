@@ -1,15 +1,11 @@
-import { ArrowRight, Coffee, Moon, Sun, Utensils } from 'lucide-react';
-import { handlePageLink, type Page } from './Header';
+import { Coffee, Moon, Sun, Utensils } from '../icons';
 import { translations, type Language } from '../i18n/translations';
 import type { MealSlot, MetaResponse, PlanResponse } from '../types/api';
 
 interface MealPlanListProps {
   plan: PlanResponse['meal_plan'];
-  recipes: MetaResponse['recipes'];
+  recipes: MetaResponse['dish_catalog'];
   language: Language;
-  previewDays?: number;
-  days: number;
-  navigate: (page: Page) => void;
 }
 
 const mealIcons = { breakfast: Coffee, lunch: Sun, dinner: Moon };
@@ -20,19 +16,17 @@ const tierDetails = {
   treat: { en: 'Treat', ur: 'Khaas' },
 };
 
-export function MealPlanList({ plan, recipes, language, previewDays, days, navigate }: MealPlanListProps) {
+export function MealPlanList({ plan, recipes, language }: MealPlanListProps) {
   const t = translations[language];
   const tiers = new Map(recipes.map(({ recipe_id, tier }) => [recipe_id, tier]));
   tiers.set('breakfast_staples', 'economy');
-  const preview = previewDays !== undefined;
-  const schedule = preview ? plan.schedule.slice(0, previewDays) : plan.schedule;
 
   return (
-    <section className={preview ? 'panel dashboard-panel meal-preview' : 'panel full-meal-plan'} aria-labelledby="meal-plan-title">
-      {preview && <h2 id="meal-plan-title" className="section-title"><Utensils aria-hidden="true" />{t.mealPreview.replace('{count}', String(days))}</h2>}
-      {!preview && <p id="meal-plan-title" className="meal-rationale">{language === 'en' ? plan.summary_en : plan.summary_ur}</p>}
+    <section className="full-meal-plan" aria-labelledby="meal-plan-title">
+      <h2 id="meal-plan-title" className="section-title"><Utensils aria-hidden="true" />{t.mealPlan}</h2>
+      <p className="meal-rationale">{language === 'en' ? plan.summary_en : plan.summary_ur}</p>
       <ol className="meal-days">
-        {schedule.map(({ day, meals }) => (
+        {plan.schedule.map(({ day, meals }) => (
           <li className="meal-day" key={day}>
             <h3 className="day-chip">{t.day.replace('{day}', String(day))}</h3>
             <ul className="meal-slots">
@@ -43,10 +37,10 @@ export function MealPlanList({ plan, recipes, language, previewDays, days, navig
                   <li key={meal.slot}>
                     <Icon aria-hidden="true" />
                     <div>
-                      <p className={preview ? 'sr-only' : 'slot-label'}>{t[meal.slot]}</p>
+                      <p className="slot-label">{t[meal.slot]}</p>
                       <p className="dish-name">{language === 'en' ? meal.name_en : meal.name_ur}</p>
                     </div>
-                    {!preview && tier && <span className={`meal-tier ${tier}`}>{tierDetails[tier][language]}</span>}
+                    {tier && <span className={`meal-tier ${tier}`}>{tierDetails[tier][language]}</span>}
                   </li>
                 );
               })}
@@ -54,11 +48,6 @@ export function MealPlanList({ plan, recipes, language, previewDays, days, navig
           </li>
         ))}
       </ol>
-      {preview && schedule.length < plan.schedule.length && (
-        <a href="/meals" className="text-button schedule-link" onClick={(event) => handlePageLink(event, '/meals', navigate)}>
-          {t.fullSchedule}<ArrowRight size={17} aria-hidden="true" />
-        </a>
-      )}
     </section>
   );
 }

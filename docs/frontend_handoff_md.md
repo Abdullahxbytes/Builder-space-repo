@@ -1,74 +1,50 @@
-# FRONTEND HANDOFF & AGENT STEERING — RationSmart
+# Frontend Handoff: Current UI and Integration
 
-> **Owner:** Ahmed (Frontend, UX & Localization Lead)
-> **Scope Boundary:** You and your coding agent exclusively own `frontend/**`. Do **not** modify `backend/**`. Strictly adhere to `docs/API_CONTRACT.md` and `docs/DESIGN.md`.
+**Reviewed:** 2026-12-13. Frontend request and response types are in `frontend/src/types/api.ts`; the authoritative server schema and contract are in [backend/API_CONTRACT.md](../backend/API_CONTRACT.md).
 
----
+## Current application
 
-## 1. Parallel Development & Mock-First Strategy
+The frontend is a responsive React 19, TypeScript, and Vite web app. Main views are planner, results, meals, and shopping. The planner is organized into household, location, and needs steps. Users can select English or Roman Urdu; language and planner values are saved in local storage. A PWA manifest is present, but there is no service worker or complete offline cache.
 
-* **Do NOT wait for Abdullah's backend to start building UI.**
-* From Hour 1, create `frontend/src/mocks/planResponse.ts` using the exact JSON payload from `docs/API_CONTRACT.md` and gate API calls behind a single flag in `frontend/src/services/api.ts`:
-  ```ts
-  const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === "true";
-  ```
-* Build and verify the entire flow—Language Toggle (`EN` / `Roman Urdu`), Input Form, Geolocation fallback, Pantry exclusions, `#1` Store Hero Card, Runner-Up accordions, and Bachat Swap banner—against the mock payload first.
-* Once Abdullah's FastAPI server is running on `http://localhost:8000`, set `VITE_USE_MOCK_API=false` in `frontend/.env` to switch seamlessly to live endpoints.
+Implemented controls include:
 
----
+- Budget, days, household size, and two/three meals per day.
+- Browser GPS, six manual zone groups, and typed location suggestions from the backend Geoapify geocoder.
+- Nine dietary options and a free-text meal preference.
+- A collapsible pantry checklist and English/Roman Urdu pantry note.
+- Estimated retailer rankings, meal schedule, selected-store shopping list, pack detail disclosure, pantry recalculation, and conditional Bachat swap.
+- Copyable grocery list for WhatsApp, map links for nearby mix stops, and notices for estimated prices.
 
-## 2. TypeScript Contract Rules (`frontend/src/types/api.ts`)
+The UI uses Phosphor React icons via `src/icons.ts` at regular weight. Its grocery-themed loading state announces progress, and CSS turns off transitions and animations for `prefers-reduced-motion`. The app includes a skip link, semantic headings and sections, labels and fieldsets, keyboard-operable controls, and announced recalculation/copy statuses.
 
-* Mirror every field name, optional/nullable type, and enum in `docs/API_CONTRACT.md` verbatim (`budget_pkr`, `meals_per_day: 2 | 3`, `budget_delta_pkr`, `tolerance_applied`, `bachat_advisor.suggested_swap`, etc.).
-* Never rename snake_case API keys in the transport layer; consume them directly or map cleanly inside `services/api.ts` so integration with Abdullah's Pydantic schemas is zero-friction.
+## API configuration and modes
 
----
+`frontend/.env.example` sets `VITE_API_BASE_URL=/api/v1` and `VITE_USE_MOCK_API=false`. Vite proxies `/api` to `http://127.0.0.1:8000` during local development.
 
-## 3. Geolocation + Islamabad Sector Fallback (`useGeolocation.ts`)
+The API client treats every value except the literal string `false` as demo mode. If `VITE_USE_MOCK_API` is omitted, mocked planning and metadata are used. Location suggestions still call `/api/v1/locations/search`, so that control needs the backend and `GEOAPIFY_API_KEY` even when planning itself is mocked. `BestValueMixCard` is displayed only in live API mode.
 
-1. **Initial Default:** Pre-select `zone_id = "G_SECTORS"` so a user can submit immediately without blocking on browser permissions.
-2. **GPS Capture ("Use My Location" Button):**
-   * Call `navigator.geolocation.getCurrentPosition(onSuccess, onError, { enableHighAccuracy: false, timeout: 5000, maximumAge: 60000 })`.
-   * **On Success:** Store `{ lat: pos.coords.latitude, lng: pos.coords.longitude, zone_id: null }` in form state and display a green badge: `"GPS Active — Detecting Islamabad Sector"`. The backend will return the canonical `resolved_zone` in its response.
-   * **On Error / Denied / Timeout:** Show a non-intrusive inline message (*"Location access unavailable — please pick your Islamabad sector"*) and highlight the manual `zone_id` dropdown (`F_SECTORS`, `G_SECTORS`, `I_SECTORS`, `E_SECTORS`, `BLUE_AREA`, `DHA_BAHRIA`).
-3. **Manual Override:** If the user manually changes the Islamabad sector dropdown after using GPS, set `lat: null, lng: null` and send the explicitly selected `zone_id`.
+The live API calls are `GET /meta`, `GET /locations/search`, `POST /plan`, and `POST /recalculate`. API request timeouts and error states are handled in `services/api.ts`. See the backend contract for field constraints and response details.
 
----
+## Results behavior
 
-## 4. Interactive Results Screen Flows
+- The highlighted store is the first row in `stores_ranked`; the backend currently returns the five purchaseable retailer estimates only. The government-rate reference benchmark is not in this ranking.
+- Store comparison is collapsed by default. The shopping view allows changing the selected retailer, viewing pack details, marking an item as already at home, and copying the list.
+- Pantry changes and Bachat swaps send the current schedule, exclusions, and unchanged `dietary_conditions` to `/recalculate`.
+- The nearby mix card is hidden in demo mode. In live mode it displays Geoapify place names, addresses, approximate distance, map links, price estimates, item counts, partial-price notices, and savings when the mix is complete.
+- The mix is not a real shop quote or delivery-aware checkout. Local-shop estimates use USC/PBS references where mapped; big-mart estimates use configured retailer pack tables. The estimate notice should remain visible wherever these prices are presented.
+- English and Roman Urdu UI translations are in `src/i18n/translations.ts`. API keys remain in snake_case and backend data includes bilingual names and summaries.
 
-### A. Live Pantry Re-Toggle (`POST /api/v1/recalculate`)
-* At the top of the `#1` Store grocery list, render `effective_excluded_skus` as removable pills:
-  * Example: `Excluded (At Home): Namak ✕ | Haldi ✕ | Aata ✕`
-* Also allow users to tap an **"Exclude / Already Have"** toggle on any item inside the grocery list.
-* Whenever `excluded_sku_ids` changes on the results screen:
-  1. Immediately call `POST /api/v1/recalculate` passing the current `budget_pkr`, `headcount`, `meals_per_day`, `resolved_zone.zone_id`, updated `excluded_sku_ids`, and current `meal_plan.schedule` (stripped to `{ day, meals: [{ slot, recipe_id }] }`).
-  2. Replace the displayed `stores_ranked` and `bachat_advisor` with the `< 20ms` response—no full-page reload or LLM spinner needed.
+## Location behavior
 
-### B. 1-Tap Bachat Swap (`BachatBanner.tsx`)
-* Render `BachatBanner` **only** when `bachat_advisor.triggered === true`.
-* Display `tip_en` or `tip_ur` based on the active language toggle.
-* If `bachat_advisor.suggested_swap !== null`, render an **"Apply Swap & Save Rs. {estimated_savings_pkr}"** button:
-  1. Clone `meal_plan.schedule`.
-  2. Find the matching `(day, slot)` and replace `recipe_id` (`remove_recipe_id` $\rightarrow$ `add_recipe_id`).
-  3. Call `POST /api/v1/recalculate` with the updated schedule so the `#1` store total drops live on screen.
+Browser geolocation requests a low-accuracy fix with a five-second timeout and 60-second maximum age. If it fails, the existing/manual zone is retained. A manual zone is one of six broad groups; it is not a full address directory. Typed search sends queries of at least three characters to Geoapify through the backend, using the provider's ICT place filter and Islamabad/Pakistan result metadata. Suggestions are not separately checked against the bundled polygon. Selected coordinates are resolved to the nearest configured zone for retailer delivery fees. Backend plan requests with GPS outside the bundled ICT boundary return HTTP 422.
 
-### C. WhatsApp / Clipboard Grocery List Export (`utils/formatters.ts`)
-* Clicking **"Copy List for WhatsApp"** on any store card formats a clean bilingual/PKR text summary and writes it via `navigator.clipboard.writeText(...)` with a `"Copied to clipboard!"` toast:
-  ```text
-  🛒 RationSmart — Imtiaz Super Market (Islamabad)
-  📍 Zone: G-Sectors | 5 Days, 4 People
-  • Cooking Oil — 500 ml Pouch x1 (Rs. 285)
-  • Daal Channa — 1 kg Pack x1 (Rs. 310)
-  ...
-  🚚 Delivery Fee: Rs. 150
-  💰 Total: Rs. 5,390 (Rs. 610 under budget!)
-  ```
+Nearby place discovery uses a 3 km radius around the selected GPS point or manual-zone center. Geoapify returns at most 25 results for each category request, so the app cannot promise the provider returns every nearer shop. The classifier rejects common non-grocery names/categories but cannot independently confirm a POI is open, sells groceries, or uses the estimated price.
 
----
+## Integration limits
 
-## 5. Bilingual & State Persistence Rules
-
-* **Client-Side Language State (`"en" | "ur"`):** Store in `localStorage` (`rationsmart_lang`). Every backend object returns both `name_en` and `name_ur` (plus `summary_en` / `summary_ur` and `tip_en` / `tip_ur`), so toggling `[EN | Roman Urdu]` updates every label and card instantaneously.
-* **Form Persistence:** Save last-used `budget_pkr`, `days`, `headcount`, `meals_per_day`, and `zone_id` in `localStorage` (`rationsmart_form`) so accidental browser refreshes during the hackathon demo preserve user inputs.
-* **Mobile Viewport Guardrails:** Ensure no horizontal scroll (`overflow-x-hidden`), minimum `44px` tap targets on steppers/pills, and `inputMode="numeric"` on the PKR budget field so smartphones open the numeric keypad.
+- Price tables and delivery values are illustrative; there is no live retailer inventory, price, or cart API.
+- The local-shop/supermarket mix omits delivery charges and can be unavailable when location data is missing.
+- Pantry free-text parsing recognizes known SKU terms; it is not general inventory understanding.
+- Dietary rules are backend allow-list and quantity rules, not a guarantee of medical suitability or allergen safety.
+- No account sync, payment, order placement, or complete offline mode is implemented.
+- Vercel files are configuration only; this handoff does not claim a verified deployment.

@@ -1,0 +1,1 @@
+"""RationSmart API application package."""
