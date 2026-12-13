@@ -3,7 +3,7 @@
 > **Bilingual, mobile-first Pakistani meal planner and Islamabad grocery budget optimizer.**  
 > Built by **Team Daal Chawal** (**Abdullah & Ahmed**) for **BuilderSpace Challenge 2026**.
 
-**Live Demo:** https://ration-smart-six.vercel.app
+**Live URL** https://ration-smart-six.vercel.app
 
 ---
 
